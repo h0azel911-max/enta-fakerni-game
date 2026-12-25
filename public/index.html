@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنت فاكرني عارفك؟</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header><div class="mark">♥</div><p class="eyebrow">لعبة اكتشاف الشخصية للمخطوبين</p><h1>إنت فاكرني عارفك؟</h1><p class="sub">ضحك، صراحة، وأسئلة تكشف اللي مستخبي في الكلام العادي.</p></header>
+<section id="home" class="panel">
+<h2>ابدأوا لعبتكم</h2>
+<label>اسمك<input id="name" maxlength="24" placeholder="سمسم أو خوخة أو أي اسم تحبوه"></label>
+<div class="actions"><button id="create">اعمل غرفة جديدة</button></div>
+<div class="join"><label>أو ادخل بكود غرفة<input id="roomCode" maxlength="4" placeholder="ABCD" class="code"></label><button id="join">دخول الغرفة</button></div>
+<p id="homeMsg" class="msg"></p>
+</section>
+<section id="lobby" class="panel hidden">
+<h2>غرفتكم جاهزة 🎉</h2><p>كود الغرفة:</p><div id="code" class="roomcode"></div><button id="copy" class="secondary">انسخ الكود</button>
+<div id="players" class="players"></div><p id="lobbyMsg" class="msg">مستنيين اللاعب التاني يدخل...</p><button id="start" disabled>ابدأوا اللعبة</button>
+</section>
+<section id="game" class="panel hidden">
+<div class="topline"><span id="progress"></span><span id="category" class="pill"></span></div>
+<div id="question" class="question"></div>
+<div id="answerArea">
+<label>إجابتك<textarea id="answer" maxlength="700" rows="4" placeholder="اكتب إجابتك هنا..."></textarea></label>
+<button id="send">تأكيد الإجابة السرية</button>
+</div>
+<div id="waiting" class="notice hidden">إجابتك وصلت سرًا 🤫 مستنيين الطرف التاني...</div>
+<div id="reveal" class="hidden">
+<h3>الإجابتين ظهروا! ❤️</h3><div id="answers" class="answers"></div>
+<p class="small">هل توقعت إجابة شريكك؟</p><div class="actions"><button id="yesGuess">آه، توقعتها (+1)</button><button id="noGuess" class="secondary">لأ، فاجأني</button></div>
+<p id="guessMsg" class="msg"></p>
+<div class="challengeBox"><p>كارت رخامة اختياري</p><button id="challenge" class="secondary">اسحبوا تحدي</button><div id="challengeText"></div></div>
+<button id="next" disabled>السؤال التالي</button>
+</div>
+</section>
+<section id="finished" class="panel hidden"><h2>خلصتوا اللعبة! 🥳</h2><p>النتيجة دي نقاط توقعات، مش مقياس للتوافق.</p><div id="finalScores" class="players"></div><p class="closing">أهم مكسب إنكم عرفتوا حاجة جديدة عن بعض. افتحوا أي إجابة محتاجة كلام بهدوء ومن غير أحكام.</p><button onclick="location.reload()">العودة للبداية</button></section>
+<footer>اللعبة مساحة للحوار مش اختبار ولا محاكمة. أي سؤال يضايقكم ممكن تعدّوه بعد ما تتكلموا عنه.</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
